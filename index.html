@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOGÍSTICA LINKS</title>
+<meta name="description" content="Tus sitios web de consulta en un solo lugar. Se guardan en tu navegador.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f8f'/%3E%3Cpath d='M20 44V20h6v18h18v6z' fill='%23fff'/%3E%3Crect x='40' y='20' width='6' height='6' fill='%23d9261c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+/* Aplica el tema guardado antes de pintar, para evitar el parpadeo */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('logistica-links:theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+
+<style>
+/* =====================================================================
+   PALETA — todos los colores están acá. Si querés afinarlos para que
+   coincidan exactamente con cofarsur.net, cambiá solo estas variables.
+   ===================================================================== */
+:root {
+  --bg:        #f2f5f9;
+  --surface:   #ffffff;
+  --line:      #d8e0ec;
+  --text:      #13233a;
+  --muted:     #58687e;
+  --chip:      #e5edf8;
+  --chip-ink:  #0b4f8f;
+
+  --header-bg: #0b4f8f;
+  --header-ink:#ffffff;
+  --accent:    #d9261c;          /* franja del encabezado y acciones destructivas */
+
+  --btn-bg:    #0b4f8f;
+  --btn-bg-hover: #083a6b;
+  --btn-ink:   #ffffff;
+  --focus:     #2b8be6;
+
+  --danger:    #b3201a;
+  --shadow:    0 1px 2px rgba(11, 40, 80, .06);
+}
+[data-theme="dark"] {
+  --bg:        #0b1421;
+  --surface:   #122033;
+  --line:      #24374f;
+  --text:      #e7eef8;
+  --muted:     #90a3bb;
+  --chip:      #1a2f49;
+  --chip-ink:  #9cc8f3;
+
+  --header-bg: #0a1a2f;
+  --header-ink:#ffffff;
+  --accent:    #ef4a40;
+
+  --btn-bg:    #4297e6;
+  --btn-bg-hover: #5aa8f0;
+  --btn-ink:   #051221;
+  --focus:     #7bb8f5;
+
+  --danger:    #ff8a82;
+  --shadow:    none;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- Encabezado ---------- */
+.topbar {
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border-bottom: 4px solid var(--accent);
+}
+.topbar .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px;
+  padding-block: 22px;
+}
+.brand { flex: 1 1 320px; min-width: 0; }
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+.brand p { margin: 6px 0 0; opacity: .85; font-size: .98rem; max-width: 56ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: 8px;
+  background: var(--btn-bg); color: var(--btn-ink);
+  font-weight: 600; cursor: pointer;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--btn-bg-hover); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--text); }
+.btn.ghost:hover { background: var(--chip); }
+.topbar .btn.ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+.topbar .btn.ghost:hover { background: rgba(255,255,255,.12); }
+.btn.icon { width: 42px; padding: 0; }
+
+.sun { display: none; }
+[data-theme="dark"] .sun { display: block; }
+[data-theme="dark"] .moon { display: none; }
+
+/* ---------- Formulario ---------- */
+main { padding-block: 28px 64px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 700; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-size: .88rem; font-weight: 600; }
+.field .hint { font-weight: 400; color: var(--muted); }
+.input {
+  width: 100%; min-height: 44px; padding: 9px 12px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+.input::placeholder { color: var(--muted); opacity: .8; }
+.input:focus-visible { outline-offset: 0; border-color: var(--focus); }
+.form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.form-error { color: var(--danger); font-size: .9rem; margin: 0; min-height: 1.3em; }
+
+/* ---------- Barra de filtros ---------- */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center;
+  margin: 28px 0 14px;
+}
+.toolbar .search { flex: 1 1 260px; }
+.toolbar .sort { flex: 0 0 auto; width: auto; min-width: 170px; }
+.count { color: var(--muted); font-size: .92rem; margin-left: auto; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip {
+  min-height: 34px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  cursor: pointer; font-size: .9rem; font-weight: 500;
+}
+.chip:hover { background: var(--chip); }
+.chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); font-weight: 600; }
+.chip small { opacity: .75; margin-left: 4px; font-size: .82em; }
+
+/* ---------- Tarjetas ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--btn-bg);
+  border-radius: 10px;
+  padding: 14px 14px 10px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card-head { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.fav {
+  flex: none; width: 40px; height: 40px; border-radius: 9px;
+  background: var(--chip); color: var(--chip-ink);
+  display: grid; place-items: center; overflow: hidden;
+  font-weight: 700; font-size: 1.1rem;
+}
+.fav img { width: 24px; height: 24px; display: block; }
+.card-title { min-width: 0; }
+.card-title a {
+  display: block; color: var(--text); font-weight: 700; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.card-title a:hover { color: var(--chip-ink); text-decoration: underline; text-underline-offset: 3px; }
+.card-title .host { display: block; color: var(--muted); font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note { margin: 0; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+}
+.pill { font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-weight: 600; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: 2px; margin-left: auto; }
+.link-btn {
+  background: none; border: 0; cursor: pointer; padding: 6px 8px; border-radius: 6px;
+  font-size: .86rem; font-weight: 600; color: var(--muted);
+}
+.link-btn:hover { background: var(--chip); color: var(--text); }
+.link-btn.del:hover { color: var(--danger); }
+
+.empty {
+  border: 2px dashed var(--line); border-radius: 12px;
+  padding: 44px 20px; text-align: center; color: var(--muted);
+}
+.empty strong { display: block; color: var(--text); font-size: 1.1rem; margin-bottom: 6px; }
+
+/* ---------- Diálogo y aviso ---------- */
+dialog {
+  border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+  background: var(--surface); color: var(--text);
+  width: min(460px, calc(100% - 32px));
+}
+dialog::backdrop { background: rgba(6, 16, 30, .6); }
+dialog h3 { margin: 0 0 8px; font-size: 1.2rem; }
+dialog p { margin: 0 0 18px; color: var(--muted); }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px;
+  background: var(--text); color: var(--bg);
+  padding: 12px 16px; border-radius: 10px; max-width: min(520px, calc(100% - 32px));
+  box-shadow: 0 8px 28px rgba(0,0,0,.28); z-index: 50;
+}
+.toast[hidden] { display: none; }
+.toast button { background: none; border: 0; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 2px 4px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .count { margin-left: 0; width: 100%; }
+  .tools { width: 100%; }
+  .tools .btn:not(.icon) { flex: 1; }
+  .tools .btn.icon { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <h1>LOGÍSTICA LINKS</h1>
+      <p>Guardá los sitios que usás a diario. Quedan en este navegador y podés llevarlos a otro con Exportar e Importar.</p>
+    </div>
+    <div class="tools">
+      <button class="btn ghost" id="btnExport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Exportar
+      </button>
+      <button class="btn ghost" id="btnImport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+        Importar
+      </button>
+      <button class="btn ghost icon" id="btnTheme" type="button" aria-label="Cambiar tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <input type="file" id="fileInput" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="formTitle">
+    <h2 id="formTitle">Agregar un sitio</h2>
+    <form id="linkForm" class="form-grid" novalidate>
+      <div class="field wide">
+        <label for="fUrl">Dirección web</label>
+        <input class="input" id="fUrl" type="text" inputmode="url" autocomplete="off" placeholder="ejemplo: www.anmat.gob.ar" required>
+      </div>
+      <div class="field">
+        <label for="fTitle">Nombre <span class="hint">(opcional)</span></label>
+        <input class="input" id="fTitle" type="text" maxlength="120" autocomplete="off" placeholder="Si lo dejás vacío, uso el dominio">
+      </div>
+      <div class="field">
+        <label for="fCat">Categoría <span class="hint">(opcional)</span></label>
+        <input class="input" id="fCat" type="text" maxlength="40" list="catList" autocomplete="off" placeholder="Ej.: Transporte, Normativa, Proveedores">
+        <datalist id="catList"></datalist>
+      </div>
+      <div class="field wide">
+        <label for="fNote">Nota <span class="hint">(opcional)</span></label>
+        <input class="input" id="fNote" type="text" maxlength="300" autocomplete="off" placeholder="Para qué lo usás">
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit" id="btnSubmit">Agregar enlace</button>
+        <button class="btn ghost" type="button" id="btnCancel" hidden>Cancelar edición</button>
+        <p class="form-error" id="formError" role="alert"></p>
+      </div>
+    </form>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <label class="sr" for="q">Buscar enlaces</label>
+      <input class="input" id="q" type="search" placeholder="Buscar por nombre, dominio, categoría o nota" autocomplete="off">
+    </div>
+    <div>
+      <label class="sr" for="sort">Ordenar</label>
+      <select class="input sort" id="sort">
+        <option value="recent">Más recientes</option>
+        <option value="az">Nombre A–Z</option>
+        <option value="cat">Por categoría</option>
+      </select>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+
+  <div class="grid" id="grid"></div>
+  <div id="empty"></div>
+
+</main>
+
+<dialog id="importDlg" aria-labelledby="impTitle">
+  <h3 id="impTitle">Importar enlaces</h3>
+  <p id="impText"></p>
+  <div class="dlg-actions">
+    <button class="btn ghost" type="button" id="impCancel">Cancelar</button>
+    <button class="btn ghost" type="button" id="impReplace">Reemplazar todo</button>
+    <button class="btn" type="button" id="impMerge">Sumar a mi lista</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastAction" hidden></button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'logistica-links:v1';
+  var THEME_KEY = 'logistica-links:theme';
+
+  var links = load();
+  var state = { q: '', cat: '', sort: 'recent', editing: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    form: $('linkForm'), url: $('fUrl'), title: $('fTitle'), cat: $('fCat'), note: $('fNote'),
+    submit: $('btnSubmit'), cancel: $('btnCancel'), error: $('formError'), formTitle: $('formTitle'),
+    q: $('q'), sort: $('sort'), count: $('count'), chips: $('chips'), grid: $('grid'), empty: $('empty'),
+    catList: $('catList'), file: $('fileInput'), dlg: $('importDlg'), impText: $('impText'),
+    toast: $('toast'), toastMsg: $('toastMsg'), toastAction: $('toastAction')
+  };
+
+  /* ---------------- Almacenamiento ---------------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.map(sanitize).filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(links)); return true; }
+    catch (e) {
+      showToast('No se pudo guardar en este navegador. Exportá una copia para no perder tus enlaces.');
+      return false;
+    }
+  }
+
+  /* ---------------- Utilidades ---------------- */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function str(v, max) { return (typeof v === 'string' ? v : '').trim().slice(0, max); }
+
+  function normUrl(input) {
+    var s = (input || '').trim();
+    if (!s) return null;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
+    try {
+      var u = new URL(s);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      if (u.hostname.indexOf('.') === -1 && u.hostname !== 'localhost') return null;
+      return u.href;
+    } catch (e) { return null; }
+  }
+  function urlKey(href) { return href.replace(/\/+$/, '').toLowerCase(); }
+  function hostOf(href) {
+    try { return new URL(href).hostname.replace(/^www\./, ''); } catch (e) { return href; }
+  }
+  function sanitize(o) {
+    if (!o || typeof o !== 'object') return null;
+    var url = normUrl(o.url);
+    if (!url) return null;
+    return {
+      id: o.id ? String(o.id) : uid(),
+      url: url,
+      title: str(o.title, 120),
+      category: str(o.category, 40),
+      note: str(o.note, 300),
+      createdAt: Number(o.createdAt) || Date.now()
+    };
+  }
+  function displayTitle(l) { return l.title || hostOf(l.url); }
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') el.textContent = attrs[k];
+      else if (k === 'class') el.className = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]);
+    return el;
+  }
+
+  /* ---------------- Aviso ---------------- */
+  var toastTimer = null;
+  function showToast(msg, actionLabel, onAction) {
+    clearTimeout(toastTimer);
+    els.toastMsg.textContent = msg;
+    if (actionLabel) {
+      els.toastAction.hidden = false;
+      els.toastAction.textContent = actionLabel;
+      els.toastAction.onclick = function () { hideToast(); onAction(); };
+    } else { els.toastAction.hidden = true; els.toastAction.onclick = null; }
+    els.toast.hidden = false;
+    toastTimer = setTimeout(hideToast, actionLabel ? 7000 : 4500);
+  }
+  function hideToast() { els.toast.hidden = true; }
+
+  /* ---------------- Render ---------------- */
+  function categories() {
+    var map = {};
+    links.forEach(function (l) { if (l.category) map[l.category] = (map[l.category] || 0) + 1; });
+    return Object.keys(map).sort(function (a, b) { return a.localeCompare(b, 'es'); })
+      .map(function (c) { return { name: c, n: map[c] }; });
+  }
+
+  function visible() {
+    var q = state.q.toLowerCase();
+    var out = links.filter(function (l) {
+      if (state.cat && l.category !== state.cat) return false;
+      if (!q) return true;
+      return (displayTitle(l) + ' ' + hostOf(l.url) + ' ' + l.category + ' ' + l.note).toLowerCase().indexOf(q) !== -1;
+    });
+    var byName = function (a, b) { return displayTitle(a).localeCompare(displayTitle(b), 'es'); };
+    if (state.sort === 'az') out.sort(byName);
+    else if (state.sort === 'cat') out.sort(function (a, b) {
+      if (!a.category !== !b.category) return a.category ? -1 : 1;
+      return a.category.localeCompare(b.category, 'es') || byName(a, b);
+    });
+    else out.sort(function (a, b) { return b.createdAt - a.createdAt; });
+    return out;
+  }
+
+  function render() {
+    var cats = categories();
+    if (state.cat && !cats.some(function (c) { return c.name === state.cat; })) state.cat = '';
+
+    // Sugerencias de categoría en el formulario
+    els.catList.replaceChildren.apply(els.catList, cats.map(function (c) { return h('option', { value: c.name }); }));
+
+    // Filtros por categoría
+    els.chips.replaceChildren();
+    if (cats.length) {
+      var mk = function (label, value, n) {
+        var b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.cat === value) }, null);
+        b.appendChild(document.createTextNode(label));
+        if (n != null) b.appendChild(h('small', { text: String(n) }));
+        b.addEventListener('click', function () { state.cat = value; render(); });
+        return b;
+      };
+      els.chips.appendChild(mk('Todas', '', links.length));
+      cats.forEach(function (c) { els.chips.appendChild(mk(c.name, c.name, c.n)); });
+    }
+
+    // Tarjetas
+    var list = visible();
+    els.grid.replaceChildren();
+    list.forEach(function (l) { els.grid.appendChild(card(l)); });
+
+    els.count.textContent = links.length
+      ? (list.length === links.length ? links.length + (links.length === 1 ? ' enlace' : ' enlaces')
+                                      : list.length + ' de ' + links.length + ' enlaces')
+      : '';
+
+    // Estados vacíos
+    els.empty.replaceChildren();
+    if (!links.length) {
+      els.empty.appendChild(h('div', { class: 'empty' },
+        h('strong', { text: 'Todavía no guardaste ningún sitio' }),
+        h('span', { text: 'Pegá una dirección en el formulario de arriba y presioná Agregar enlace. También podés traer tu lista con Importar.' })));
+    } else if (!list.length) {
+      els.empty.appendChild(h('div', { class: 'empty' },
+        h('strong', { text: 'Ningún enlace coincide' }),
+        h('span', { text: 'Probá con otra palabra o elegí la categoría Todas.' })));
+    }
+  }
+
+  function card(l) {
+    var initial = (displayTitle(l).charAt(0) || '?').toUpperCase();
+    var fav = h('span', { class: 'fav', 'aria-hidden': 'true' });
+    fav.textContent = initial;
+    var img = new Image();
+    img.alt = '';
+    img.referrerPolicy = 'no-referrer';
+    img.loading = 'lazy';
+    img.onload = function () { fav.textContent = ''; fav.appendChild(img); };
+    img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(hostOf(l.url));
+
+    var a = h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', title: l.url, text: displayTitle(l) });
+    var head = h('div', { class: 'card-head' }, fav,
+      h('div', { class: 'card-title' }, a, h('span', { class: 'host', text: hostOf(l.url) })));
+
+    var foot = h('div', { class: 'card-foot' });
+    if (l.category) foot.appendChild(h('span', { class: 'pill', text: l.category }));
+
+    var edit = h('button', { class: 'link-btn', type: 'button', 'aria-label': 'Editar ' + displayTitle(l), text: 'Editar' });
+    edit.addEventListener('click', function () { startEdit(l.id); });
+    var del = h('button', { class: 'link-btn del', type: 'button', 'aria-label': 'Eliminar ' + displayTitle(l), text: 'Eliminar' });
+    del.addEventListener('click', function () { remove(l.id); });
+    foot.appendChild(h('div', { class: 'actions' }, edit, del));
+
+    var c = h('article', { class: 'card' }, head);
+    if (l.note) c.appendChild(h('p', { class: 'note', text: l.note }));
+    c.appendChild(foot);
+    return c;
+  }
+
+  /* ---------------- Alta / edición / baja ---------------- */
+  function resetForm() {
+    state.editing = null;
+    els.form.reset();
+    els.error.textContent = '';
+    els.submit.textContent = 'Agregar enlace';
+    els.formTitle.textContent = 'Agregar un sitio';
+    els.cancel.hidden = true;
+  }
+
+  function startEdit(id) {
+    var l = links.find(function (x) { return x.id === id; });
+    if (!l) return;
+    state.editing = id;
+    els.url.value = l.url; els.title.value = l.title; els.cat.value = l.category; els.note.value = l.note;
+    els.submit.textContent = 'Guardar cambios';
+    els.formTitle.textContent = 'Editar sitio';
+    els.cancel.hidden = false;
+    els.error.textContent = '';
+    els.form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    els.title.focus();
+  }
+
+  function remove(id) {
+    var idx = links.findIndex(function (x) { return x.id === id; });
+    if (idx === -1) return;
+    var removed = links.splice(idx, 1)[0];
+    if (state.editing === id) resetForm();
+    save(); render();
+    showToast('Enlace eliminado.', 'Deshacer', function () {
+      links.splice(Math.min(idx, links.length), 0, removed);
+      save(); render();
+    });
+  }
+
+  els.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = normUrl(els.url.value);
+    if (!url) {
+      els.error.textContent = 'La dirección no es válida. Escribila completa, por ejemplo www.anmat.gob.ar';
+      els.url.focus();
+      return;
+    }
+    var dup = links.find(function (l) { return urlKey(l.url) === urlKey(url) && l.id !== state.editing; });
+    if (dup) {
+      els.error.textContent = 'Ese sitio ya está en tu lista como “' + displayTitle(dup) + '”.';
+      els.url.focus();
+      return;
+    }
+    var data = {
+      url: url,
+      title: str(els.title.value, 120),
+      category: str(els.cat.value, 40),
+      note: str(els.note.value, 300)
+    };
+    if (state.editing) {
+      var l = links.find(function (x) { return x.id === state.editing; });
+      if (l) Object.assign(l, data);
+      showToast('Cambios guardados.');
+    } else {
+      links.push(Object.assign({ id: uid(), createdAt: Date.now() }, data));
+      showToast('Enlace agregado.');
+    }
+    save(); resetForm(); render();
+    els.url.focus();
+  });
+
+  els.cancel.addEventListener('click', resetForm);
+  els.q.addEventListener('input', function () { state.q = els.q.value.trim(); render(); });
+  els.sort.addEventListener('change', function () { state.sort = els.sort.value; render(); });
+
+  /* ---------------- Exportar / Importar ---------------- */
+  $('btnExport').addEventListener('click', function () {
+    if (!links.length) { showToast('No hay enlaces para exportar todavía.'); return; }
+    var payload = { app: 'LOGÍSTICA LINKS', version: 1, exportedAt: new Date().toISOString(), links: links };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    a.href = URL.createObjectURL(blob);
+    a.download = 'logistica-links-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showToast('Exportados ' + links.length + (links.length === 1 ? ' enlace.' : ' enlaces.'));
+  });
+
+  $('btnImport').addEventListener('click', function () { els.file.value = ''; els.file.click(); });
+
+  var pending = null;
+  els.file.addEventListener('change', function () {
+    var f = els.file.files && els.file.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onerror = function () { showToast('No se pudo leer el archivo.'); };
+    reader.onload = function () {
+      var data;
+      try { data = JSON.parse(reader.result); }
+      catch (e) { showToast('El archivo no es un JSON válido.'); return; }
+      var arr = Array.isArray(data) ? data : (data && Array.isArray(data.links) ? data.links : null);
+      if (!arr) { showToast('El archivo no tiene el formato de LOGÍSTICA LINKS.'); return; }
+      var incoming = arr.map(sanitize).filter(Boolean);
+      if (!incoming.length) { showToast('No encontré enlaces válidos en el archivo.'); return; }
+
+      // Sin duplicados dentro del propio archivo
+      var seen = {};
+      incoming = incoming.filter(function (l) { var k = urlKey(l.url); if (seen[k]) return false; seen[k] = 1; return true; });
+
+      if (!links.length) { links = incoming; save(); render(); showToast('Importados ' + incoming.length + ' enlaces.'); return; }
+
+      var have = {};
+      links.forEach(function (l) { have[urlKey(l.url)] = 1; });
+      var fresh = incoming.filter(function (l) { return !have[urlKey(l.url)]; });
+      pending = { all: incoming, fresh: fresh };
+      els.impText.textContent = 'El archivo tiene ' + incoming.length + ' enlaces y ' + fresh.length +
+        (fresh.length === 1 ? ' es nuevo' : ' son nuevos') + '. Podés sumarlos a tu lista actual o reemplazarla por completo.';
+      $('impMerge').disabled = fresh.length === 0;
+      els.dlg.showModal();
+    };
+    reader.readAsText(f);
+  });
+
+  $('impCancel').addEventListener('click', function () { pending = null; els.dlg.close(); });
+  $('impMerge').addEventListener('click', function () {
+    if (!pending) return;
+    var ids = {};
+    links.forEach(function (l) { ids[l.id] = 1; });
+    pending.fresh.forEach(function (l) { if (ids[l.id]) l.id = uid(); });
+    links = links.concat(pending.fresh);
+    var n = pending.fresh.length;
+    pending = null; els.dlg.close(); save(); render();
+    showToast('Se sumaron ' + n + (n === 1 ? ' enlace.' : ' enlaces.'));
+  });
+  $('impReplace').addEventListener('click', function () {
+    if (!pending) return;
+    links = pending.all;
+    var n = links.length;
+    pending = null; els.dlg.close(); resetForm(); save(); render();
+    showToast('Lista reemplazada con ' + n + (n === 1 ? ' enlace.' : ' enlaces.'));
+  });
+
+  /* ---------------- Tema claro / oscuro ---------------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    $('btnTheme').setAttribute('aria-label', t === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0a1a2f' : '#0b4f8f');
+  }
+  $('btnTheme').addEventListener('click', function () {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme(document.documentElement.getAttribute('data-theme'));
+
+  render();
+})();
+</script>
+</body>
+</html>
